@@ -1,4 +1,5 @@
 import { createServiceClient } from "../_shared/db.ts";
+import { assertSafePublicHttpUrl, constantTimeEqual } from "../_shared/security.ts";
 import { AtsName, DEFAULT_USER_AGENT } from "../_shared/types.ts";
 
 export interface DiscoveredCompany {
@@ -145,7 +146,8 @@ export function resolveAtsFromHtml(html: string): { ats: AtsName; slug: string }
 }
 
 async function defaultFetchHtml(url: string, signal: AbortSignal): Promise<string> {
-  const res = await fetch(url, {
+  const safeUrl = assertSafePublicHttpUrl(url).href;
+  const res = await fetch(safeUrl, {
     headers: { "User-Agent": Deno.env.get("USER_AGENT") || DEFAULT_USER_AGENT },
     signal,
   });
@@ -195,7 +197,7 @@ Deno.serve(async (req: Request) => {
 
   const expectedSecret = Deno.env.get("CRON_SECRET");
   const providedSecret = req.headers.get("x-cron-secret");
-  if (!expectedSecret || providedSecret !== expectedSecret) {
+  if (!constantTimeEqual(providedSecret, expectedSecret)) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },

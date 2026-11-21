@@ -94,23 +94,28 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      {/* Telemetry Health Widget (DESIGN.md 3.1) */}
+      {/* Active ATS Source Breakdown */}
       <div className="sidebar-telemetry">
         <div className="telemetry-header">
-          <span>Telemetry Health</span>
-          <div className="telemetry-pulse-dot" title="Adapters live ping" />
+          <span>Active Sources</span>
         </div>
         <div className="telemetry-row">
           <span>Greenhouse</span>
-          <span className="telemetry-val">42ms</span>
-        </div>
-        <div className="telemetry-row">
-          <span>Ashby</span>
-          <span className="telemetry-val" style={{ color: "#a855f7" }}>110ms</span>
+          <span className="telemetry-val">
+            {companies.filter((c) => c.active && c.ats === "greenhouse").length}
+          </span>
         </div>
         <div className="telemetry-row">
           <span>Lever</span>
-          <span className="telemetry-val" style={{ color: "#38bdf8" }}>68ms</span>
+          <span className="telemetry-val">
+            {companies.filter((c) => c.active && c.ats === "lever").length}
+          </span>
+        </div>
+        <div className="telemetry-row">
+          <span>Ashby</span>
+          <span className="telemetry-val">
+            {companies.filter((c) => c.active && c.ats === "ashby").length}
+          </span>
         </div>
       </div>
     </aside>

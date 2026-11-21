@@ -6,6 +6,7 @@ import {
   detectTimezoneAndAsync,
 } from "../_shared/filter.ts";
 import { NotifiableJob, sendTelegramDigest } from "../_shared/telegram.ts";
+import { constantTimeEqual } from "../_shared/security.ts";
 import { CompanyRow, truncateDescription } from "../_shared/types.ts";
 
 const BATCH_SIZE = 8;
@@ -39,7 +40,7 @@ Deno.serve(async (req: Request) => {
   const authHeader = req.headers.get("authorization");
 
   let isAuthorized = false;
-  if (expectedSecret && providedSecret === expectedSecret) {
+  if (constantTimeEqual(providedSecret, expectedSecret)) {
     isAuthorized = true;
   } else if (authHeader) {
     const token = authHeader.replace(/^Bearer\s+/i, "");

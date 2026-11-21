@@ -1,3 +1,4 @@
+import { assertSafePublicHttpUrl } from "../security.ts";
 import { Adapter, DEFAULT_USER_AGENT, Job, looksRemote, MAX_RESPONSE_BYTES, truncateDescription } from "../types.ts";
 
 /**
@@ -10,9 +11,10 @@ import { Adapter, DEFAULT_USER_AGENT, Job, looksRemote, MAX_RESPONSE_BYTES, trun
 export const customHtmlAdapter: Adapter = {
   name: "custom_html",
   async fetchJobs(slugOrUrl: string, signal: AbortSignal): Promise<Job[]> {
-    const targetUrl = slugOrUrl.startsWith("http://") || slugOrUrl.startsWith("https://")
+    const rawTargetUrl = slugOrUrl.startsWith("http://") || slugOrUrl.startsWith("https://")
       ? slugOrUrl
       : `https://${slugOrUrl}`;
+    const targetUrl = assertSafePublicHttpUrl(rawTargetUrl).href;
 
     const headers = {
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
@@ -38,7 +40,7 @@ export const customHtmlAdapter: Adapter = {
       );
       if (searchLinkMatch) {
         try {
-          const searchUrl = new URL(searchLinkMatch[1], targetUrl).href;
+          const searchUrl = assertSafePublicHttpUrl(new URL(searchLinkMatch[1], targetUrl).href).href;
           const searchRes = await fetch(searchUrl, { headers, signal });
           if (searchRes.ok) {
             const searchHtml = await searchRes.text();

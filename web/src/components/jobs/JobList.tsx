@@ -50,31 +50,27 @@ export function JobList() {
             <>
               <div
                 style={{
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: 600,
                   color: "var(--text)",
                 }}
               >
-                Terdapat {companyJobsCount} lowongan dari{" "}
+                {companyJobsCount} roles from{" "}
                 <span style={{ color: "var(--accent)" }}>
-                  {selectedCompany?.name || "perusahaan ini"}
+                  {selectedCompany?.name || "this company"}
                 </span>{" "}
-                di database.
+                are hidden by current filters.
               </div>
               <p
                 style={{
                   color: "var(--muted)",
                   fontSize: 13,
-                  maxWidth: 580,
+                  maxWidth: 540,
                   lineHeight: 1.6,
                 }}
               >
-                Lowongan saat ini tersembunyi karena filter{" "}
-                <strong>
-                  Location ({locFilter})
-                </strong>{" "}
-                dan/atau{" "}
-                <strong>Min Score ({minScore})</strong>. Lowongan non-tech atau yang belum ditandai remote memiliki skor di bawah ambang batas pencocokan CV.
+                Filtered out by <strong>Location ({locFilter})</strong> and/or{" "}
+                <strong>Min Score ({minScore})</strong>.
               </p>
               <button
                 type="button"
@@ -84,15 +80,15 @@ export function JobList() {
                   setMinScore(0);
                   setSearch("");
                 }}
-                style={{ marginTop: 4, padding: "8px 18px" }}
+                style={{ marginTop: 4, padding: "7px 14px" }}
               >
-                🔓 Tampilkan Semua {companyJobsCount} Lowongan {selectedCompany?.name} (Set Location: All & Min Score: 0)
+                Show All {companyJobsCount} Roles
               </button>
             </>
           ) : (
             <>
-              <div style={{ color: "var(--muted)", fontSize: 14 }}>
-                Tidak ada lowongan yang sesuai dengan kriteria filter saat ini.
+              <div style={{ color: "var(--muted)", fontSize: 13 }}>
+                No roles match the current filters.
               </div>
               {(locFilter !== "all" || minScore > 0 || search.trim() !== "") && (
                 <button
